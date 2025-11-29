@@ -1,0 +1,301 @@
+:root {
+    --fontHeading: "PT sans", sans-serif;
+    --fontparagraph: "Open Sans", sans-serif;
+
+    --prymarie: #784d3C;
+    --light_line: #e1e1e1;
+    --white: #ffffff;
+    --black: #000000;
+
+}
+
+html {
+    box-sizing: border-box;/*Util para evitar que el border, padding entre otros afecten el ancho de los elementos de la pagina*/
+    font-size: 62.5%;/*1rem = 10px para todos los proyectos*/
+}
+
+*, *:before, *:after {
+    box-sizing: inherit;/*Hereda el box-sizing de html*/
+}
+body {
+    font-family: var(--fontparagraph);/*Fuente de la pagina*/
+    font-size: 1.6rem;/*Tamaño de la fuente de la pagina*/
+    line-height: 2;/*Espacio entre lineas*/
+}
+
+/**Globales**/
+
+.contenedor {
+    max-width: 120rem;/*Ancho maximo de la pagina*/
+    width: 90%; /*Evita que el texto se vaya hacia las orillas*/
+    /*width: min(90%, 120rem);En resumen de las dos lineas de codigo anteriores(Nueva propiedad de CSS)*/
+    margin: 0 auto;/*Centrar la pagina*/
+}
+
+a {
+    text-decoration:  none;/*Quitar el subrayado de los enlaces*/
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--fontHeading);/*Fuente de los titulos*/
+    line-height: 1.2;/*Espacio entre lineas de los titulos*/
+}
+
+h1 {
+    font-size: 4.8rem;
+}
+h2 {
+    font-size: 4rem;
+}
+h3 {
+    font-size: 3.2rem;
+}
+h4 {
+    font-size: 2.8rem;
+}
+img {
+    max-width: 100%; /*Ancho maximo de las imagenes*/
+}
+
+/**Utilidades**/
+.no-margin{
+    margin: 0;/*Quitar el margen de los elementos*/
+}
+
+.no-padding{
+    padding: 0;/*Quitar el padding de los elementos*/
+}
+.centrar-texto{
+    text-align: center;/*Centrar el texto*/
+}
+
+/**Header**/
+.webp .header {
+    background-image: url(../img/banner.webp);/*Imagen de fondo para navegadores que soportan webp*/
+}
+.no-webp .header {
+    background-image: url(../img/banner.jpg);/*Imagen de fondo para navegadores que no soportan webp*/
+}
+.header{
+    background-image: url(../img/banner.jpg);
+    height: 60rem;
+    background-size: cover;/*Tamaño de la imagen de fondo*/
+    background-repeat: no-repeat;/*No repetir la imagen de fondo*/
+    background-position:  center center;/*Posicion de la imagen de fondo*/
+}
+
+.header__texto {
+    text-align: center;/*Centrar el texto*/
+    color: var(--white);/*Color del texto*/
+    margin-top: 5rem;/*Margen superior del texto*/
+}
+@media (min-width: 768px) {
+    .header__texto {
+        margin-top: 15rem;/*Margen superior del texto*/
+    }
+   
+}
+.barra {
+    padding: 4rem;/*Padding superior de la barra de navegacion*/
+}
+@media (min-width: 768px) {
+   .barra {
+    display: flex;/*Flexbox para la barra de navegacion*/
+    justify-content: space-between;/*Espacio entre los elementos de la barra de navegacion*/
+    align-items: center;/*Alinear los elementos de la barra de navegacion*/
+   }
+}
+
+.logo {
+    color: var(--white);/*Color del logo*/
+
+}
+.logo__nombre {
+    font-weight: 400;/*Tamaño del logo*/
+}
+.logo__bold {
+    font-weight: 700;
+}
+
+@media (min-width: 768px) {
+   .navegacion {
+    display: flex;
+    gap: 2rem;/*Espacio entre los enlaces de la barra de navegacion*/
+   }
+}
+.navegacion__enlace{
+    display: block; /*Bloque para los enlaces de la barra de navegacion*/
+    text-align: center;/*Centrar el texto de los enlaces*/
+    font-size: 1.8rem;/*Tamaño de la fuente de los enlaces*/
+    color: var(--white);/*Color de los enlaces*/
+}
+
+@media (min-width: 768px) {
+    .contenido-principal {
+        display: grid;/*Grid para el contenido principal*/
+        grid-template-columns: 2fr 1fr;/*Dos columnas para el contenido principal*/
+        column-gap: 4rem;/*Espacio entre las columnas*/
+
+    }
+}
+
+.entrada {
+    border-bottom: 1px solid var(--light_line);/*Linea inferior de las entradas*/
+    margin-bottom: 2rem;/*Margen inferior de las entradas*/
+
+}
+.entrada:last-of-type {
+    border-bottom: none;/*Quitar la linea inferior de la ultima entrada*/
+    margin-bottom: 0;/*Quitar el margen inferior de la ultima entrada*/
+}
+
+.boton {
+    display: block;/*Bloque para los botones*/
+    font-family: var(--fontHeading);/*Fuente de los botones*/
+    color: var(--white);/*Color del texto de los botones*/
+    text-align: center;/*Centrar el texto de los botones*/
+    padding: 1rem 3rem;/*Padding de los botones*/
+    text-transform: uppercase;/*Mayusculas para el texto de los botones*/
+    font-weight: 700;/*Negrita para el texto de los botones*/
+    margin-bottom: 2rem;/*Margen inferior de los botones*/
+    border: none;/*Quitar el borde de los botones*/
+}
+
+@media (min-width: 768px) {
+    .boton {
+        display: inline-block;/*Inline para los botones*/
+    }
+   
+}
+.boton:hover{
+    cursor: pointer;/*Cursor de mano para los botones*/
+    background-color: var(--prymarie);/*Color de fondo del boton al pasar el mouse*/
+    color: var(--white);/*Color del texto del boton al pasar el mouse*/ 
+}
+.boton--primario {
+    background-color: var(--black);/*Color de fondo del boton*/
+}
+.boton--secundario {
+    background-color: var(--prymarie);/*Color de fondo del boton*/
+}
+
+.cursos {
+    list-style: none;/*Quitar el estilo de lista de los cursos*/
+}
+.widget-curso {
+    border-bottom: 1 px solid var(--light_line);/*Linea inferior de los cursos*/
+    margin-bottom: 2rem;/*Margen inferior de los cursos*/
+}   
+.widget-curso:last-of-type {
+    border-bottom: none;/*Quitar la linea inferior del ultimo curso*/
+    margin-bottom: 0;/*Quitar el margen inferior del ultimo curso*/
+}
+.widget-curso__label {
+    font-family: var(--fontHeading);/*Fuente de los cursos*/
+    font-weight: bold;/*Negrita para los cursos*/
+}
+.widget-curso__info {
+    font-weight: normal;/*Regular para los cursos*/
+}
+.widget-curso__label,
+.widget-curso__info {
+    font-size: 2rem;/*Tamaño de la fuente de los cursos*/
+}
+
+.footer {
+    background-color: var(--black);
+    padding-bottom: 3rem 0;/*Padding del footer*/
+    margin-top: 4rem;
+}
+
+/*Sobre Nosotros*/
+@media (min-width: 768px) {
+    .sobre-nosotros {
+       display: grid;/*Grid para la seccion de sobre nosotros*/
+       grid-template-columns: repeat(2, 1fr);/*Dos columnas para la seccion de sobre nosotros*/
+       column-gap: 2rem;/*Espacio entre las columnas*/
+    }
+   
+}
+
+/*Cursos*/
+
+
+.curso {
+    padding: 3rem 0;/*Padding de los cursos*/
+    border-bottom: 1px solid var(--light_line);/*Linea inferior de los cursos*/
+
+}
+@media (min-width: 768px) {
+   .curso {
+       display: grid;/*Grid para los cursos*/
+       grid-template-columns: 1fr 2fr;/*Dos columnas para los cursos*/
+       column-gap: 2rem;/*Espacio entre las columnas*/
+   }
+}
+.curso:last-of-type {
+    border-bottom: none;/*Quitar la linea inferior del ultimo curso*/
+}
+
+.curso__label {
+    font-family: var(--fontHeading);/*Fuente de los cursos*/
+    font-weight: bold;/*Negrita para los cursos*/
+}
+.curso__info {
+    font-weight: normal;/*Regular para los cursos*/
+}
+.curso__label,
+.curso__info {
+    font-size: 2rem;/*Tamaño de la fuente de los cursos*/
+}
+
+/*Contacto*/
+.contacto__bg {
+    background-image: url(../img/contacto.jpg);
+    height: 40rem;/*Altura de la imagen de fondo*/
+    background-size: cover;/*Tamaño de la imagen de fondo*/
+    background-repeat: no-repeat;/*No repetir la imagen de fondo*/
+}
+
+/*Formulario*/
+.formulario {
+    background-color: var(--white);
+    margin: -5rem auto 0 auto;
+    width: 95%;/*Ancho del formulario*/
+    padding: 5rem;/*Padding del formulario*/
+}
+.campo {
+    display: flex;/*Flexbox para los campos del formulario*/
+    margin-bottom: 2rem;/*Margen inferior de los campos del formulario*/
+
+}
+.campo__label {
+    flex: 0 0 9rem;/*Flex para el label del formulario*/
+    text-align: right;/*Alinear el texto a la derecha*/
+    padding-right:  2rem;/*Espacio entre el label y el campo*/
+    
+}
+.campo__field {
+    flex: 1;/*Flex para los campos del formulario*/
+    border: 1px solid var(--light_line);/*Borde del label*/
+}
+.campo__field--textarea {
+   height: 20rem;/*Altura del textarea*/
+}
+@media (min-width: 768px) {
+    body {
+        background: var(--white);
+}
+
+
+@keyframes girar {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+img {
+    animation: girar 6s infinite linear;
+}
